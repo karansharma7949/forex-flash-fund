@@ -5,6 +5,7 @@ import { AlertTriangle, CheckCircle } from 'lucide-react';
 
 interface SettlementFeeScreenProps {
   investorName: string;
+  gstAmount: number;
   lastTaskAmount: number;
   profitAmount: number;
   bonusAmount: number;
@@ -15,6 +16,7 @@ interface SettlementFeeScreenProps {
 
 export const SettlementFeeScreen: React.FC<SettlementFeeScreenProps> = ({
   investorName,
+  gstAmount,
   lastTaskAmount,
   profitAmount,
   bonusAmount,
@@ -55,6 +57,11 @@ export const SettlementFeeScreen: React.FC<SettlementFeeScreenProps> = ({
               </div>
               
               <div className="flex justify-between items-center">
+                <span className="text-foreground text-sm sm:text-base">GST Amount:</span>
+                <span className="forex-currency text-sm sm:text-base">₹{gstAmount.toLocaleString('en-IN')}</span>
+              </div>
+              
+              <div className="flex justify-between items-center">
                 <span className="text-foreground text-sm sm:text-base">Last Task Amount:</span>
                 <span className="forex-currency text-sm sm:text-base">₹{lastTaskAmount.toLocaleString('en-IN')}</span>
               </div>
@@ -70,18 +77,23 @@ export const SettlementFeeScreen: React.FC<SettlementFeeScreenProps> = ({
               </div>
               
               <div className="flex justify-between items-center">
-                <span className="text-foreground text-sm sm:text-base">Processing Bonus:</span>
+                <span className="text-foreground text-sm sm:text-base">Processing Fees:</span>
                 <span className="forex-currency text-sm sm:text-base">+ ₹{processingBonus.toLocaleString('en-IN')}</span>
               </div>
               
               <div className="flex justify-between items-center">
-                <span className="text-foreground text-sm sm:text-base">Settlement Fee:</span>
+                <span className="text-foreground text-sm sm:text-base">Settlement Fees:</span>
                 <span className="forex-currency text-sm sm:text-base">+ ₹{settlementFee.toLocaleString('en-IN')}</span>
               </div>
               
               <div className="flex justify-between items-center pt-3 sm:pt-4 border-t border-primary">
                 <span className="text-foreground text-sm sm:text-base font-bold sm:text-lg">Grand Total:</span>
                 <span className="forex-currency text-base sm:text-xl font-bold">₹{grandTotal.toLocaleString('en-IN')}</span>
+              </div>
+              
+              <div className="flex justify-between items-center pt-2 sm:pt-3">
+                <span className="text-foreground text-sm sm:text-base font-semibold">Total Settlement Fees:</span>
+                <span className="forex-currency text-sm sm:text-base font-semibold text-warning">₹{(processingBonus + settlementFee).toLocaleString('en-IN')}</span>
               </div>
             </div>
             

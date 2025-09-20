@@ -20,9 +20,7 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onComplete }) => {
     gstAmount: '',
     profitAmount: '',
     lastTaskAmount: '',
-    bonusAmount: '',
-    processingBonus: '',
-    settlementFee: ''
+    bonusAmount: ''
   });
 
   const handleInputChange = (field: string, value: string) => {
@@ -47,7 +45,7 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onComplete }) => {
     }
 
     // Validate numeric fields are positive numbers
-    const numericFields = ['gstAmount', 'profitAmount', 'lastTaskAmount', 'bonusAmount', 'processingBonus', 'settlementFee'];
+    const numericFields = ['gstAmount', 'profitAmount', 'lastTaskAmount', 'bonusAmount'];
     for (const field of numericFields) {
       const value = parseFloat(formData[field as keyof typeof formData]);
       if (isNaN(value) || value <= 0) {
@@ -67,8 +65,8 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onComplete }) => {
       profitAmount: parseFloat(formData.profitAmount),
       lastTaskAmount: parseFloat(formData.lastTaskAmount),
       bonusAmount: parseFloat(formData.bonusAmount),
-      processingBonus: parseFloat(formData.processingBonus),
-      settlementFee: parseFloat(formData.settlementFee)
+      processingBonus: 1932,
+      settlementFee: 9934
     });
   };
 
@@ -139,27 +137,6 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onComplete }) => {
             />
           </div>
           
-          <div>
-            <label className="block text-foreground mb-2">Processing Bonus</label>
-            <input
-              type="number"
-              placeholder="e.g., 4148"
-              className="forex-input"
-              value={formData.processingBonus}
-              onChange={(e) => handleInputChange('processingBonus', e.target.value)}
-            />
-          </div>
-          
-          <div>
-            <label className="block text-foreground mb-2">Settlement Fee</label>
-            <input
-              type="number"
-              placeholder="e.g., 8508"
-              className="forex-input"
-              value={formData.settlementFee}
-              onChange={(e) => handleInputChange('settlementFee', e.target.value)}
-            />
-          </div>
           </div>
           
           <div className="forex-card-footer">

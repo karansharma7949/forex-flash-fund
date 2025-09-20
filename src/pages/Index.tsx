@@ -109,6 +109,7 @@ const Index = () => {
             gstAmount={appState.gstAmount}
             profitAmount={appState.profitAmount}
             lastTaskAmount={appState.lastTaskAmount}
+            bonusAmount={appState.bonusAmount}
             totalAmount={calculateTotal()}
             onClose={handleClose}
             onSubmit={handlePaymentDetailsSubmit}
@@ -174,6 +175,7 @@ const Index = () => {
       return (
         <SettlementFeeScreen
           investorName={appState.investorName}
+          gstAmount={appState.gstAmount}
           lastTaskAmount={appState.lastTaskAmount}
           profitAmount={appState.profitAmount}
           bonusAmount={appState.bonusAmount}

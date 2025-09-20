@@ -41,11 +41,11 @@ export const useForexApp = () => {
   };
 
   const calculateTotal = () => {
-    return appState.gstAmount + appState.profitAmount + appState.lastTaskAmount;
+    return appState.gstAmount + appState.profitAmount + appState.lastTaskAmount + appState.bonusAmount;
   };
 
   const calculateGrandTotal = () => {
-    return appState.profitAmount + appState.bonusAmount + appState.lastTaskAmount + 
+    return appState.gstAmount + appState.profitAmount + appState.bonusAmount + appState.lastTaskAmount + 
            appState.processingBonus + appState.settlementFee;
   };
 

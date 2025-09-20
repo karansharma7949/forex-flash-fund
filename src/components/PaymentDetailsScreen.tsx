@@ -7,6 +7,7 @@ interface PaymentDetailsScreenProps {
   gstAmount: number;
   profitAmount: number;
   lastTaskAmount: number;
+  bonusAmount: number;
   totalAmount: number;
   onClose: () => void;
   onSubmit: (upiId: string) => void;
@@ -17,6 +18,7 @@ export const PaymentDetailsScreen: React.FC<PaymentDetailsScreenProps> = ({
   gstAmount,
   profitAmount,
   lastTaskAmount,
+  bonusAmount,
   totalAmount,
   onClose,
   onSubmit
@@ -87,6 +89,14 @@ export const PaymentDetailsScreen: React.FC<PaymentDetailsScreenProps> = ({
                 <span className="text-foreground text-sm sm:text-base">Last Task Amount:</span>
                 <div className="flex items-center space-x-2">
                   <span className="forex-currency text-sm sm:text-base">₹{lastTaskAmount.toLocaleString('en-IN')}</span>
+                  <Check className="w-4 h-4 sm:w-4 sm:h-4 text-success" />
+                </div>
+              </div>
+              
+              <div className="flex justify-between items-center">
+                <span className="text-foreground text-sm sm:text-base">Bonus Amount:</span>
+                <div className="flex items-center space-x-2">
+                  <span className="forex-currency text-sm sm:text-base">₹{bonusAmount.toLocaleString('en-IN')}</span>
                   <Check className="w-4 h-4 sm:w-4 sm:h-4 text-success" />
                 </div>
               </div>
